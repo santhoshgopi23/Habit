@@ -1,60 +1,60 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffe14d"><title>Streaks</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#fbfbf9"><title>Streaks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#ffe14d;--card:#fff;--ink:#111;--mu:#4a4520;--ln:#111;--soft:#fff3a8;--gr:#2fd37a;--rd:#ff4d4d;--rl:#ffd0d0;--sh:4px 4px 0 #111;color-scheme:light}
+:root{--bg:#fbfbf9;--card:#fbfbf9;--ink:#1b1b1b;--mu:#8a8a86;--ln:#e3e3df;--soft:#f1f1ed;--gr:#2f9e5f;--rd:#c43b2f;--rl:#fbe9e7;--ac:#1b1b1b;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:#111;color:var(--ink);font:500 15px/1.4 "Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+body{background:#ececE8;color:var(--ink);font:500 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
 #app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
-main{flex:1;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 120px}
-h1,h2{font-weight:700;letter-spacing:-.04em}
-h1{font-size:38px;line-height:1;margin:2px 0 14px}h2{font-size:22px;margin:24px 0 10px}
-.mu{color:var(--mu)}.sub{color:var(--mu);font-size:13.5px;margin:0 0 14px;font-weight:500}
-.wk{display:flex;gap:5px;margin-bottom:14px}.wk button{flex:1;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:700 11px "Space Grotesk",system-ui;padding:5px 0;cursor:pointer;text-align:center}.wk button b{display:block;font-size:16px}.wk button.on{background:var(--ink);color:var(--bg)}
-.r{display:flex;align-items:center;gap:12px;padding:12px;margin:0 4px 16px 0;background:var(--card);border:3px solid var(--ink);box-shadow:var(--sh);cursor:pointer}
-.r.d{background:#d9ffe9}
-.grow{flex:1;min-width:0}.grow b{display:block;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grow small{color:var(--mu);font-weight:500;font-size:13px}
+main{flex:1;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px 110px}
+h1,h2,.ser{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:38px;line-height:1.05;letter-spacing:-.01em;margin:6px 0 6px}h2{font-size:22px;margin:26px 0 8px}
+.mu{color:var(--mu)}.sub{color:var(--mu);font-size:13.5px;margin:0 0 14px}
+.wk{display:flex;justify-content:space-between;margin-bottom:8px}.wk button{border:0;background:none;color:var(--mu);font:600 12.5px system-ui;padding:4px 2px 6px;cursor:pointer;text-align:center;border-bottom:2px solid transparent}.wk button b{display:block;font-size:15px}.wk button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.r{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.r .grow b{font-size:17px;font-weight:600}.r.d .grow b{color:var(--mu)}
+.grow{flex:1;min-width:0}.grow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grow small{color:var(--mu);font-weight:500;font-size:13px}
 .act{display:flex;gap:8px;flex:none}
-.rb{width:46px;height:46px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
-.rb:active{transform:translate(2px,2px)}.rb svg{width:22px;height:22px;stroke:currentColor;stroke-width:3.6;fill:none;stroke-linecap:square;stroke-linejoin:miter}
-.rb.y.on{background:var(--gr)}.rb.n.on{background:var(--rd)}
-.box{border:3px solid var(--ink);box-shadow:var(--sh);padding:14px;background:var(--card);margin-right:4px}
-.item{display:flex;align-items:center;gap:12px;padding:12px;margin:0 4px 14px 0;border:3px solid var(--ink);box-shadow:var(--sh);background:var(--card);cursor:pointer}
-.em{width:44px;height:44px;border:3px solid var(--ink);background:var(--soft);display:grid;place-items:center;font-size:21px;flex:none}
-.btn{display:block;width:100%;border:3px solid var(--ink);background:var(--ink);color:var(--bg);padding:14px;font:700 16px "Space Grotesk",system-ui;cursor:pointer;box-shadow:var(--sh)}
-.btn.o{background:var(--card);color:var(--ink)}.btn.d{background:var(--rl);color:#a10000}
-.nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:3px solid var(--ink);padding:0 0 env(safe-area-inset-bottom,0px)}
-.tab{flex:1;border:0;border-right:3px solid var(--ink);background:none;padding:15px 0;font:700 14px "Space Grotesk",system-ui;color:var(--ink);cursor:pointer}.tab:last-child{border-right:0}.tab.on{background:var(--ink);color:var(--bg)}
-.fab{position:absolute;right:20px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font:400 32px system-ui;cursor:pointer;box-shadow:4px 4px 0 var(--card)}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h1{margin:0;flex:1;font-size:24px}
-.ib{border:3px solid var(--ink);background:var(--card);color:var(--ink);min-width:42px;height:42px;font:700 16px "Space Grotesk",system-ui;cursor:pointer;padding:0 12px}
-.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.mh b{font-size:19px;font-weight:700}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dn{text-align:center;font-size:11px;color:var(--mu);font-weight:700}
-.dc{aspect-ratio:1;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 14px "Space Grotesk",system-ui;padding:0;position:relative;display:grid;place-items:center;cursor:pointer}
-.dc i{position:absolute;left:3px;top:1px;font:700 9px "Space Grotesk",system-ui;font-style:normal;opacity:.8}
-.dc.ok{background:var(--gr);font-size:17px}.dc.no{background:var(--rl);color:#c40000;border-color:#c40000;font-size:17px}
-.dc.off{border-color:transparent;background:var(--soft);color:#8a8250;cursor:default}.dc.td{border-width:4px}.dc.pad{visibility:hidden}.dc.big{font-size:13px}
-.bar{display:flex;height:18px;border:3px solid var(--ink);margin:10px 0;background:var(--card)}.bar div{height:100%}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .box{padding:12px;margin:0}.grid .box b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em}.grid .box span{font-size:12.5px;color:var(--mu)}
-.sheet{position:absolute;inset:0;background:rgba(17,17,17,.6);z-index:9;display:flex;align-items:flex-end}
-.sh{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--ink)}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
-input[type=text],input[type=number],input[type=date]{width:100%;border:3px solid var(--ink);padding:12px;font:600 16px "Space Grotesk",system-ui;background:var(--card);color:var(--ink);border-radius:0}
-.row{display:flex;gap:7px;flex-wrap:wrap}.chip{border:3px solid var(--ink);background:var(--card);color:var(--ink);min-width:44px;height:44px;font:700 14px "Space Grotesk",system-ui;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg)}
+.rb{width:42px;height:42px;border-radius:50%;border:1.5px solid #cfcfca;background:var(--bg);color:#b4b4ae;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .12s}
+.rb:active{transform:scale(.88)}.rb svg{width:20px;height:20px;stroke:currentColor;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rb.y.on{background:var(--ink);border-color:var(--ink);color:#fff}.rb.n.on{background:#fff;border-color:var(--rd);color:var(--rd)}
+.box{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--bg)}
+.item{display:flex;align-items:center;gap:12px;padding:15px 0;border:0;border-bottom:1px solid var(--ln);border-radius:0;cursor:pointer}
+.em{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:20px;flex:none}
+.btn{display:block;width:100%;border:0;background:var(--ink);color:#fff;border-radius:12px;padding:14px;font:600 16px system-ui;cursor:pointer}
+.btn.o{background:var(--bg);color:var(--ink);border:1.5px solid var(--ln)}.btn.d{background:var(--bg);color:var(--rd);border:1.5px solid var(--ln)}
+.nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding:0 12px env(safe-area-inset-bottom,0px)}
+.tab{flex:1;border:0;background:none;padding:15px 0 14px;font:600 14px system-ui;color:var(--mu);cursor:pointer;border-top:2px solid transparent;margin-top:-1px}.tab.on{color:var(--ink);border-top-color:var(--ink)}
+.fab{position:absolute;right:20px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:300 30px system-ui;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h1{margin:0;flex:1;font-size:26px}
+.ib{border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:50%;min-width:40px;height:40px;font:600 16px system-ui;cursor:pointer;padding:0 12px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.mh b{font:400 21px "DM Serif Display",Georgia,serif}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dn{text-align:center;font-size:11px;color:var(--mu);font-weight:700}
+.dc{aspect-ratio:1;border:0;border-radius:9px;background:var(--soft);color:var(--ink);font:600 14px system-ui;padding:0;position:relative;display:grid;place-items:center;cursor:pointer}
+.dc i{position:absolute;left:4px;top:2px;font:600 9px system-ui;font-style:normal;opacity:.75}
+.dc.ok{background:var(--gr);color:#fff;font-size:17px}.dc.no{background:var(--rl);color:var(--rd);font-size:17px}
+.dc.off{background:transparent;color:#bdbdb7;cursor:default}.dc.td{outline:2px solid var(--ink);outline-offset:-2px}.dc.pad{visibility:hidden}.dc.big{font-size:13px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0;background:var(--soft)}.bar div{height:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .box b{display:block;font:400 28px "DM Serif Display",Georgia,serif}.grid .box span{font-size:12.5px;color:var(--mu)}
+.sheet{position:absolute;inset:0;background:rgba(27,27,27,.45);z-index:9;display:flex;align-items:flex-end}
+.sh{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;padding:22px 20px calc(18px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:14px 0 7px}
+input[type=text],input[type=number],input[type=date]{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:12px;font:500 16px system-ui;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:12px;min-width:44px;height:42px;font:600 14px system-ui;cursor:pointer}.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .empty{text-align:center;color:var(--mu);padding:30px 8px}
 .fx{position:absolute;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none}
-.fx .c{width:150px;height:150px;border:5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:grid;place-items:center;animation:pop .85s ease forwards}
+.fx .c{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;animation:pop .85s ease forwards}
 .fx.y .c{background:var(--gr)}.fx.n .c{background:var(--rd);animation:pop .85s ease forwards,shk .45s .12s}
-.fx svg{width:84px;height:84px;stroke:#111;stroke-width:9;fill:none;stroke-linecap:square;stroke-linejoin:miter}
+.fx svg{width:78px;height:78px;stroke:#fff;stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .fx path{stroke-dasharray:100;stroke-dashoffset:100;animation:dr .4s .15s ease forwards}
-@keyframes pop{0%{transform:scale(.2) rotate(-8deg);opacity:0}30%{transform:scale(1.1) rotate(2deg);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}30%{transform:scale(1.08);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
 @keyframes dr{to{stroke-dashoffset:0}}@keyframes shk{0%,100%{translate:0}20%{translate:-12px}40%{translate:12px}60%{translate:-8px}80%{translate:8px}}
 @media(prefers-reduced-motion:reduce){.fx .c,.fx path{animation-duration:.01s!important}}
-button:focus-visible,input:focus-visible{outline:4px solid #2457d6;outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid #2457d6;outline-offset:2px}
 </style></head><body>
 <div id="app"><main id="m"></main><button class="fab" id="fab" aria-label="Add habit">+</button>
 <nav class="nav"><button class="tab on" data-t="today">Today</button><button class="tab" data-t="habits">Habits</button><button class="tab" data-t="over">Overview</button></nav></div>
@@ -92,9 +92,9 @@ function card(h){const s=selDay,sc=sch(h,s),dn=done(h,s),f=fl(h,s),k=stats(h).cu
 function vToday(){const t=par(selDay),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));let w='';
  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const s=iso(d);w+=`<button class="${s===selDay?'on':''}" data-a="sel" data-s="${s}">${d.toLocaleDateString('en',{weekday:'short'})}<b>${d.getDate()}</b></button>`}
  const hs=st.habits.filter(h=>sch(h,selDay)),dn=hs.filter(h=>done(h,selDay)).length,n=hs.length;
- const head=selDay===TD()?'Today.':par(selDay).toLocaleDateString('en',{weekday:'long'})+'.';
- return`<div class="wk">${w}</div><h1>${head}<br>${n?dn+' / '+n+' done':'Nothing planned'}</h1><p class="sub">${par(selDay).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})} · tap ✓ if done, ✗ if missed</p>`+(st.habits.length?st.habits.map(card).join(''):'<div class="empty">No habits yet. Tap + to add one.</div>')}
-function vHabits(){return`<h1>Your habits.</h1>`+(st.habits.length?st.habits.map(h=>{const s=stats(h);return`<div class="item" data-a="open" data-id="${h.id}"><div class="em">${h.e}</div><div class="grow"><b>${E(h.n)}</b><small>${s.ok} done · ${s.fail} missed · ${s.pct}%</small></div><span class="mu" style="font-size:22px">›</span></div>`}).join(''):'<div class="empty">No habits yet. Tap + to add one.</div>')}
+ const head=!n?'Nothing planned.':dn===n?'All done today.':dn===0?'Let’s begin.':(NW[dn]||dn)[0].toUpperCase()+(NW[dn]||dn+'').slice(1)+' of '+(NW[n]||n)+',<br>keep going.';
+ return`<div class="wk">${w}</div><h1>${head}</h1><p class="sub">${par(selDay).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})} · tap ✓ if done, ✗ if missed</p>`+(st.habits.length?st.habits.map(card).join(''):'<div class="empty">No habits yet. Tap + to add one.</div>')}
+function vHabits(){return`<h1>Your habits</h1>`+(st.habits.length?st.habits.map(h=>{const s=stats(h);return`<div class="item" data-a="open" data-id="${h.id}"><div class="em">${h.e}</div><div class="grow"><b>${E(h.n)}</b><small>${s.ok} done · ${s.fail} missed · ${s.pct}%</small></div><span class="mu" style="font-size:22px">›</span></div>`}).join(''):'<div class="empty">No habits yet. Tap + to add one.</div>')}
 function vDetail(){const h=H(v.id),s=stats(h),p=s.n?100*s.ok/s.n:0,u=h.ty==='num'?' '+E(h.u):'';
  return`<div class="top"><button class="ib" data-a="back" aria-label="Back">←</button><h1>${h.e} ${E(h.n)}</h1><button class="ib"  data-a="edit" data-id="${h.id}">Edit</button></div>
  <div class="box">${mhead()}<div class="cal">${monthGrid(h)}</div><p class="mu" style="margin:10px 0 0;font-size:12px">Green = done · Red ✗ = missed${h.ty==='num'?' · darker green = bigger number':''} · tap a day to change it</p></div>
