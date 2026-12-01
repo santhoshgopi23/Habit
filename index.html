@@ -1,411 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Foundation — Your Personal Growth System</title>
-<meta name="description" content="Foundation is a private goal tracker. Track your goals and your consistency every day — all data stays on your device.">
-<meta name="theme-color" content="#2D6A4A">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-
-<!-- APP LOCK SCREEN (shown over everything when a PIN is set) -->
-<div class="lockscreen" id="lockScreen" style="display:none;">
-  <div class="lock-inner">
-    <div class="lock-icon">🔒</div>
-    <h2 id="lockTitle">Enter PIN</h2>
-    <p class="lock-sub" id="lockSub">Foundation is locked</p>
-    <div class="lock-dots" id="lockDots">
-      <span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span>
-    </div>
-    <div class="lock-keypad" id="lockKeypad">
-      <button class="lock-key" data-key="1">1</button>
-      <button class="lock-key" data-key="2">2</button>
-      <button class="lock-key" data-key="3">3</button>
-      <button class="lock-key" data-key="4">4</button>
-      <button class="lock-key" data-key="5">5</button>
-      <button class="lock-key" data-key="6">6</button>
-      <button class="lock-key" data-key="7">7</button>
-      <button class="lock-key" data-key="8">8</button>
-      <button class="lock-key" data-key="9">9</button>
-      <button class="lock-key lock-key-ghost" disabled></button>
-      <button class="lock-key" data-key="0">0</button>
-      <button class="lock-key lock-key-del" id="lockDelBtn">⌫</button>
-    </div>
-    <button class="lock-forgot" id="lockForgotBtn">Forgot PIN?</button>
-  </div>
-</div>
-
-<div class="statusbar"><span>Foundation</span><span>●●●</span></div>
-<div class="toprow">
-  <div class="toprow-left"><span class="dot"></span> Foundation</div>
-
-</div>
-
-<div class="wrap">
-
-  <!-- BOOT SKELETON — shown instantly while the app reads localStorage & renders,
-       then fades out once real content is ready (see revealApp() in app.js) -->
-  <div class="boot-skeleton" id="bootSkeleton" aria-hidden="true">
-    <div class="skel-headrow">
-      <div class="skel skel-title"></div>
-      <div class="skel skel-sub"></div>
-    </div>
-    <div class="skel-summary">
-      <div class="skel skel-ring"></div>
-      <div class="skel-stats">
-        <div class="skel skel-line w60"></div>
-        <div class="skel skel-line w40"></div>
-        <div class="skel skel-line w40"></div>
-      </div>
-    </div>
-    <div class="skel-list">
-      <div class="skel-row"><div class="skel skel-toggle"></div><div class="skel skel-icon"></div><div class="skel-row-main"><div class="skel skel-line w70"></div><div class="skel skel-line w50"></div></div></div>
-      <div class="skel-row"><div class="skel skel-toggle"></div><div class="skel skel-icon"></div><div class="skel-row-main"><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div></div>
-      <div class="skel-row"><div class="skel skel-toggle"></div><div class="skel skel-icon"></div><div class="skel-row-main"><div class="skel skel-line w80"></div><div class="skel skel-line w45"></div></div></div>
-      <div class="skel-row"><div class="skel skel-toggle"></div><div class="skel skel-icon"></div><div class="skel-row-main"><div class="skel skel-line w55"></div><div class="skel skel-line w35"></div></div></div>
-    </div>
-  </div>
-
-  <div id="appContent" class="app-content-hidden">
-  <div class="head-row">
-    <div class="head-title">
-      <h1>Today</h1>
-      <p id="habitCount">0 goals</p>
-    </div>
-    <div class="head-actions">
-      <div class="sq-btn" id="settingsBtn" title="Settings">⚙</div>
-    </div>
-  </div>
-
-  <!-- TODAY PAGE -->
-  <div class="page active" id="page-today">
-
-    <div class="summary-card">
-      <div class="consistency-hero">
-        <div class="consistency-ring" id="consistencyRing">
-          <div class="consistency-hole">
-            <div class="cr-value" id="consistencyValue">0%</div>
-            <div class="cr-label">Consistency</div>
-          </div>
-        </div>
-        <div class="consistency-stats">
-          <div class="cstat"><div class="label">Today</div><div class="value" id="sumToday">0/0</div></div>
-          <div class="cstat"><div class="label">Current Streak</div><div class="value" id="curStreak">0 days</div></div>
-          <div class="cstat"><div class="label">Best Streak</div><div class="value" id="bestStreak">0 days</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="filter-row">
-      <button class="sort-btn" id="sortBtn">↕ Sort</button>
-    </div>
-
-    <div id="lists"></div>
-  </div>
-
-  <!-- PROGRESS PAGE -->
-  <div class="page" id="page-progress">
-    <div class="head-row" style="margin-top:20px;">
-      <div class="head-title"><h1 style="font-size:22px;">Progress</h1><p>Your last 7 days</p></div>
-    </div>
-    <div id="progressContent"></div>
-  </div>
-
-  <!-- GOALS PAGE -->
-  <div class="page" id="page-pillars">
-    <div class="head-row" style="margin-top:20px;">
-      <div class="head-title"><h1 style="font-size:22px;">Goals</h1><p>Where your consistency lives</p></div>
-    </div>
-    <div id="pillarsContent"></div>
-  </div>
-
-  <!-- GOAL DETAIL PAGE -->
-  <div class="page" id="page-goal-detail">
-    <div class="detail-topbar">
-      <button class="back-btn" id="goalDetailBackBtn">← Back</button>
-    </div>
-    <div id="goalDetailContent"></div>
-  </div>
-
-  <!-- MORE PAGE -->
-  <div class="page" id="page-more">
-    <div class="head-row" style="margin-top:20px;">
-      <div class="head-title"><h1 style="font-size:22px;">More</h1><p>Settings and your data</p></div>
-    </div>
-    <div style="margin-top:16px;">
-      <button class="settings-menu-btn" id="moreSettingsBtn"><span class="mi">⚙</span> Appearance</button>
-      <button class="settings-menu-btn" id="moreLockBtn"><span class="mi">🔒</span> App Lock <span class="mi-status" id="lockStatusLabel">Off</span></button>
-      <button class="settings-menu-btn" id="moreExportBtn"><span class="mi">⇩</span> Export backup (.json)</button>
-      <button class="settings-menu-btn" id="moreImportBtn"><span class="mi">⇧</span> Import backup</button>
-      <button class="settings-menu-btn danger" id="moreResetBtn"><span class="mi">⟲</span> Reset all data</button>
-      <input type="file" id="importFile" accept="application/json" style="display:none;">
-    </div>
-    <p style="font-size:12.5px;color:var(--gray);text-align:center;margin-top:24px;line-height:1.6;">
-      Everything here lives only on this device.<br>Missing a day doesn't erase the ones before it.
-    </p>
-  </div>
-  </div><!-- /#appContent -->
-
-</div>
-
-<button class="fab" id="fabBtn">+</button>
-
-<div class="bottomnav">
-  <div class="nav-item active" data-page="today"><span>▦</span>Today</div>
-  <div class="nav-item" data-page="progress"><span>📈</span>Progress</div>
-  <div class="nav-item" data-page="pillars"><span>🧭</span>Goals</div>
-  <div class="nav-item" data-page="more"><span>⋯</span>More</div>
-</div>
-
-<div class="toast" id="toast">
-  <span class="toast-msg" id="toastMsg"></span>
-  <button class="toast-undo" id="toastUndoBtn" style="display:none;">Undo</button>
-</div>
-
-<!-- generic confirm sheet (replaces browser confirm() so destructive actions match the app's look) -->
-<div class="overlay" id="confirmOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <h2 id="confirmTitle">Are you sure?</h2>
-    <p class="sheet-sub" id="confirmMessage"></p>
-    <div class="sheet-actions">
-      <button class="btn-cancel" id="confirmCancelBtn">Cancel</button>
-      <button class="btn-save danger" id="confirmActionBtn">Confirm</button>
-    </div>
-  </div>
-</div>
-
-<!-- settings sheet -->
-<div class="overlay" id="settingsOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <h2>Settings</h2>
-    <p class="sheet-sub">Customize how Foundation looks</p>
-    <div class="settings-section">
-      <div class="settings-label">Appearance</div>
-      <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:10px;">
-        <div class="settings-row-text"><strong>Text size</strong><span>Adjust size across the app</span></div>
-        <div class="seg-control">
-          <button class="seg-btn" data-fs="xsmall">X-Small</button>
-          <button class="seg-btn" data-fs="small">Small</button>
-          <button class="seg-btn active" data-fs="medium">Medium</button>
-          <button class="seg-btn" data-fs="large">Large</button>
-        </div>
-      </div>
-      <div class="settings-row">
-        <div class="settings-row-text"><strong>Dark mode</strong><span>Easier on the eyes at night</span></div>
-        <button class="toggle-switch" id="darkToggle"><span class="knob"></span></button>
-      </div>
-    </div>
-    <button class="btn-cancel" id="settingsClose" style="width:100%;">Close</button>
-  </div>
-</div>
-
-<!-- add/edit GOAL sheet -->
-<div class="overlay" id="goalFormOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <h2 id="goalFormTitle">New Goal</h2>
-    <p class="sheet-sub" id="goalFormSub">One small, daily-trackable goal.</p>
-
-    <div class="field">
-      <label>Goal name</label>
-      <input type="text" id="gName" placeholder="e.g. Exercise daily for 30 minutes" autocomplete="off">
-    </div>
-
-    <div class="field">
-      <label>How do you track it?</label>
-      <div class="seg-control" id="typeToggle">
-        <button type="button" class="seg-btn active" data-type="yesno">Yes / No</button>
-        <button type="button" class="seg-btn" data-type="measurable">Measurable</button>
-      </div>
-    </div>
-
-    <div class="field" id="measurableFields" style="display:none;">
-      <label>Unit</label>
-      <input type="text" id="gUnit" placeholder="e.g. minutes, glasses, pages" autocomplete="off">
-      <div class="seg-control" id="targetTypeToggle" style="margin-top:10px;">
-        <button type="button" class="seg-btn active" data-target-type="min">At least</button>
-        <button type="button" class="seg-btn" data-target-type="max">At most</button>
-      </div>
-      <input type="number" inputmode="decimal" id="gTarget" placeholder="Target amount" style="margin-top:10px;">
-    </div>
-
-    <div class="field">
-      <label>Icon</label>
-      <div class="icon-picker" id="iconPicker"></div>
-    </div>
-    <div class="field">
-      <label>Color</label>
-      <div class="color-picker" id="colorPicker"></div>
-    </div>
-    <div class="field">
-      <label>Notes (optional)</label>
-      <textarea id="gNotes" placeholder="Why this matters, or how you'll do it…"></textarea>
-    </div>
-
-    <div class="field">
-      <div class="settings-row" style="margin-bottom:0;">
-        <div class="settings-row-text"><strong>Daily reminder</strong><span>Nudge me if I haven't logged it yet</span></div>
-        <button type="button" class="toggle-switch" id="gReminderToggle"><span class="knob"></span></button>
-      </div>
-      <div id="reminderTimeField" style="margin-top:10px;display:none;">
-        <label>Remind me at</label>
-        <input type="time" id="gReminderTime" value="20:00">
-      </div>
-    </div>
-
-    <div class="sheet-actions">
-      <button class="btn-cancel" id="goalFormCancel">Cancel</button>
-      <button class="btn-save" id="goalFormSave">Save goal</button>
-    </div>
-  </div>
-</div>
-
-<!-- entry action sheet (edit / delete) -->
-<div class="overlay" id="actionOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <h2 id="actionTitle">Manage goal</h2>
-    <p class="sheet-sub" id="actionSub"></p>
-    <button class="choice-btn" id="actionEdit">
-      <div class="choice-icon edit">✎</div>
-      <div class="choice-text"><strong id="actionEditLabel">Edit goal</strong><span id="actionEditSub">Change the name, icon, or notes</span></div>
-    </button>
-    <button class="choice-btn" id="actionDelete">
-      <div class="choice-icon delete">🗑</div>
-      <div class="choice-text"><strong id="actionDeleteLabel">Delete goal</strong><span id="actionDeleteSub">Removes it and all its history</span></div>
-    </button>
-    <button class="btn-cancel" id="actionCancel" style="width:100%;">Cancel</button>
-  </div>
-</div>
-
-<!-- measurable log entry sheet -->
-<div class="overlay" id="measureOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <h2 id="measureTitle">Log today's value</h2>
-    <p class="sheet-sub" id="measureSub"></p>
-    <div class="field">
-      <label id="measureUnitLabel">Value</label>
-      <input type="number" inputmode="decimal" id="measureValue" placeholder="0">
-    </div>
-    <div class="sheet-actions">
-      <button class="btn-cancel" id="measureCancel">Cancel</button>
-      <button class="btn-save" id="measureSave">Save</button>
-    </div>
-    <button class="btn-delete" id="measureClear">Clear today's entry</button>
-  </div>
-</div>
-
-<!-- single-day edit sheet (tap a box in the tracking history heatmap) -->
-<div class="overlay" id="dayEditOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <h2 id="dayEditTitle">Edit day</h2>
-    <p class="sheet-sub" id="dayEditSub"></p>
-
-    <div class="seg-control day-edit-yesno" id="dayEditYesNo" style="display:none;">
-      <button type="button" class="seg-btn" id="dayEditMarkDone">✓ Done</button>
-      <button type="button" class="seg-btn" id="dayEditMarkNotDone">— Not done</button>
-    </div>
-
-    <div class="field" id="dayEditMeasureField" style="display:none;">
-      <label id="dayEditUnitLabel">Value</label>
-      <input type="number" inputmode="decimal" id="dayEditValue" placeholder="0">
-    </div>
-
-    <div class="sheet-actions">
-      <button class="btn-cancel" id="dayEditCancel">Cancel</button>
-      <button class="btn-save" id="dayEditSave">Save</button>
-    </div>
-    <button class="btn-delete" id="dayEditClear">Clear this day's entry</button>
-  </div>
-</div>
-
-<!-- sort sheet -->
-<div class="overlay" id="sortOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-header-row">
-      <h2>Sort goals</h2>
-      <button class="sheet-x" id="sortCloseX" aria-label="Close">✕</button>
-    </div>
-    <p class="sheet-sub">Choose how to order your list</p>
-    <div class="check-list" id="sortOptions">
-      <label class="check-row"><input type="radio" name="sortRadio" data-sort-radio="streak-desc"><span class="radio-box"></span><span class="check-label">Streak: High to Low</span></label>
-      <label class="check-row"><input type="radio" name="sortRadio" data-sort-radio="streak-asc"><span class="radio-box"></span><span class="check-label">Streak: Low to High</span></label>
-      <label class="check-row"><input type="radio" name="sortRadio" data-sort-radio="name-asc"><span class="radio-box"></span><span class="check-label">Name A–Z</span></label>
-      <label class="check-row"><input type="radio" name="sortRadio" data-sort-radio="created-asc"><span class="radio-box"></span><span class="check-label">Oldest first</span></label>
-    </div>
-  </div>
-</div>
-
-<!-- App Lock setup sheet -->
-<div class="overlay" id="lockSetupOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <h2 id="lockSetupTitle">App Lock</h2>
-    <p class="sheet-sub" id="lockSetupSub">Require a PIN to open Foundation</p>
-
-    <div class="settings-section" id="lockSetupMenu">
-      <div class="settings-row">
-        <div class="settings-row-text"><strong>Require PIN</strong><span>Lock the app when it's opened</span></div>
-        <button class="toggle-switch" id="lockToggle"><span class="knob"></span></button>
-      </div>
-      <div class="settings-row" id="lockChangeRow" style="display:none;">
-        <div class="settings-row-text"><strong>Change PIN</strong><span>Update your 4-digit PIN</span></div>
-        <button class="sort-btn" id="lockChangeBtn">Change</button>
-      </div>
-    </div>
-
-    <div class="lock-setup-pad" id="lockSetupPad" style="display:none;">
-      <p class="lock-sub" id="lockSetupStepLabel">Enter a new 4-digit PIN</p>
-      <div class="lock-dots" id="lockSetupDots">
-        <span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span>
-      </div>
-      <div class="lock-keypad" id="lockSetupKeypad">
-        <button class="lock-key" data-key="1">1</button>
-        <button class="lock-key" data-key="2">2</button>
-        <button class="lock-key" data-key="3">3</button>
-        <button class="lock-key" data-key="4">4</button>
-        <button class="lock-key" data-key="5">5</button>
-        <button class="lock-key" data-key="6">6</button>
-        <button class="lock-key" data-key="7">7</button>
-        <button class="lock-key" data-key="8">8</button>
-        <button class="lock-key" data-key="9">9</button>
-        <button class="lock-key lock-key-ghost" disabled></button>
-        <button class="lock-key" data-key="0">0</button>
-        <button class="lock-key lock-key-del" id="lockSetupDelBtn">⌫</button>
-      </div>
-    </div>
-
-    <button class="btn-cancel" id="lockSetupClose" style="width:100%;margin-top:14px;">Close</button>
-  </div>
-</div>
-
-<!-- forgot-PIN reset confirm -->
-<div class="overlay above-lock" id="lockResetConfirmOverlay">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <h2>Forgot your PIN?</h2>
-    <p class="sheet-sub">There's no way to recover a PIN — it's never sent anywhere. The only way back in is to erase all data on this device and start fresh.</p>
-    <button class="settings-menu-btn danger" id="lockResetConfirmBtn" style="width:100%;justify-content:center;margin-top:6px;">Erase all data &amp; remove lock</button>
-    <button class="btn-cancel" id="lockResetCancelBtn" style="width:100%;margin-top:10px;">Cancel</button>
-  </div>
-</div>
-
-<script src="assets/js/app.js"></script>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe14d"><title>Streaks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#ffe14d;--card:#fff;--ink:#111;--mu:#4a4520;--ln:#111;--soft:#fff3a8;--gr:#2fd37a;--rd:#ff4d4d;--rl:#ffd0d0;--sh:4px 4px 0 #111;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#111;color:var(--ink);font:500 15px/1.4 "Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+main{flex:1;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 120px}
+h1,h2{font-weight:700;letter-spacing:-.04em}
+h1{font-size:38px;line-height:1;margin:2px 0 14px}h2{font-size:22px;margin:24px 0 10px}
+.mu{color:var(--mu)}.sub{color:var(--mu);font-size:13.5px;margin:0 0 14px;font-weight:500}
+.wk{display:flex;gap:5px;margin-bottom:14px}.wk button{flex:1;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:700 11px "Space Grotesk",system-ui;padding:5px 0;cursor:pointer;text-align:center}.wk button b{display:block;font-size:16px}.wk button.on{background:var(--ink);color:var(--bg)}
+.r{display:flex;align-items:center;gap:12px;padding:12px;margin:0 4px 16px 0;background:var(--card);border:3px solid var(--ink);box-shadow:var(--sh);cursor:pointer}
+.r.d{background:#d9ffe9}
+.grow{flex:1;min-width:0}.grow b{display:block;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grow small{color:var(--mu);font-weight:500;font-size:13px}
+.act{display:flex;gap:8px;flex:none}
+.rb{width:46px;height:46px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.rb:active{transform:translate(2px,2px)}.rb svg{width:22px;height:22px;stroke:currentColor;stroke-width:3.6;fill:none;stroke-linecap:square;stroke-linejoin:miter}
+.rb.y.on{background:var(--gr)}.rb.n.on{background:var(--rd)}
+.box{border:3px solid var(--ink);box-shadow:var(--sh);padding:14px;background:var(--card);margin-right:4px}
+.item{display:flex;align-items:center;gap:12px;padding:12px;margin:0 4px 14px 0;border:3px solid var(--ink);box-shadow:var(--sh);background:var(--card);cursor:pointer}
+.em{width:44px;height:44px;border:3px solid var(--ink);background:var(--soft);display:grid;place-items:center;font-size:21px;flex:none}
+.btn{display:block;width:100%;border:3px solid var(--ink);background:var(--ink);color:var(--bg);padding:14px;font:700 16px "Space Grotesk",system-ui;cursor:pointer;box-shadow:var(--sh)}
+.btn.o{background:var(--card);color:var(--ink)}.btn.d{background:var(--rl);color:#a10000}
+.nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:3px solid var(--ink);padding:0 0 env(safe-area-inset-bottom,0px)}
+.tab{flex:1;border:0;border-right:3px solid var(--ink);background:none;padding:15px 0;font:700 14px "Space Grotesk",system-ui;color:var(--ink);cursor:pointer}.tab:last-child{border-right:0}.tab.on{background:var(--ink);color:var(--bg)}
+.fab{position:absolute;right:20px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font:400 32px system-ui;cursor:pointer;box-shadow:4px 4px 0 var(--card)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h1{margin:0;flex:1;font-size:24px}
+.ib{border:3px solid var(--ink);background:var(--card);color:var(--ink);min-width:42px;height:42px;font:700 16px "Space Grotesk",system-ui;cursor:pointer;padding:0 12px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.mh b{font-size:19px;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dn{text-align:center;font-size:11px;color:var(--mu);font-weight:700}
+.dc{aspect-ratio:1;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 14px "Space Grotesk",system-ui;padding:0;position:relative;display:grid;place-items:center;cursor:pointer}
+.dc i{position:absolute;left:3px;top:1px;font:700 9px "Space Grotesk",system-ui;font-style:normal;opacity:.8}
+.dc.ok{background:var(--gr);font-size:17px}.dc.no{background:var(--rl);color:#c40000;border-color:#c40000;font-size:17px}
+.dc.off{border-color:transparent;background:var(--soft);color:#8a8250;cursor:default}.dc.td{border-width:4px}.dc.pad{visibility:hidden}.dc.big{font-size:13px}
+.bar{display:flex;height:18px;border:3px solid var(--ink);margin:10px 0;background:var(--card)}.bar div{height:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .box{padding:12px;margin:0}.grid .box b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em}.grid .box span{font-size:12.5px;color:var(--mu)}
+.sheet{position:absolute;inset:0;background:rgba(17,17,17,.6);z-index:9;display:flex;align-items:flex-end}
+.sh{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--ink)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input[type=text],input[type=number],input[type=date]{width:100%;border:3px solid var(--ink);padding:12px;font:600 16px "Space Grotesk",system-ui;background:var(--card);color:var(--ink);border-radius:0}
+.row{display:flex;gap:7px;flex-wrap:wrap}.chip{border:3px solid var(--ink);background:var(--card);color:var(--ink);min-width:44px;height:44px;font:700 14px "Space Grotesk",system-ui;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg)}
+.empty{text-align:center;color:var(--mu);padding:30px 8px}
+.fx{position:absolute;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none}
+.fx .c{width:150px;height:150px;border:5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:grid;place-items:center;animation:pop .85s ease forwards}
+.fx.y .c{background:var(--gr)}.fx.n .c{background:var(--rd);animation:pop .85s ease forwards,shk .45s .12s}
+.fx svg{width:84px;height:84px;stroke:#111;stroke-width:9;fill:none;stroke-linecap:square;stroke-linejoin:miter}
+.fx path{stroke-dasharray:100;stroke-dashoffset:100;animation:dr .4s .15s ease forwards}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg);opacity:0}30%{transform:scale(1.1) rotate(2deg);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes shk{0%,100%{translate:0}20%{translate:-12px}40%{translate:12px}60%{translate:-8px}80%{translate:8px}}
+@media(prefers-reduced-motion:reduce){.fx .c,.fx path{animation-duration:.01s!important}}
+button:focus-visible,input:focus-visible{outline:4px solid #2457d6;outline-offset:2px}
+</style></head><body>
+<div id="app"><main id="m"></main><button class="fab" id="fab" aria-label="Add habit">+</button>
+<nav class="nav"><button class="tab on" data-t="today">Today</button><button class="tab" data-t="habits">Habits</button><button class="tab" data-t="over">Overview</button></nav></div>
+<script>
+const EMO=['💧','📖','🏃','🧘','🥗','😴','✍️','🎸','🚭','💊'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),par=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},TD=()=>iso(new Date());
+let st={habits:[],log:{}},v={t:'today',id:null},selDay=TD(),cm=new Date(),sheet=null;
+try{const r=localStorage.getItem('streaks-v2');if(r)st=JSON.parse(r)}catch(e){}
+if(!st.habits.length&&!st.seed){st.seed=1;st.habits=[{id:1,n:'Drink water',e:'💧',ty:'num',u:'glasses',tg:8,d:[0,1,2,3,4,5,6],s:TD()},{id:2,n:'Read 10 pages',e:'📖',ty:'chk',u:'',tg:1,d:[0,1,2,3,4,5,6],s:TD()}]}
+const save=()=>{try{localStorage.setItem('streaks-v2',JSON.stringify(st))}catch(e){}};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const H=id=>st.habits.find(h=>h.id===id),val=(h,s)=>+((st.log[s]||{})[h.id])||0,done=(h,s)=>val(h,s)>0,fl=(h,s)=>val(h,s)<0,sch=(h,s)=>h.d.includes(par(s).getDay());
+function setVal(h,s,x){const l=st.log[s]||(st.log[s]={});if(x!==0)l[h.id]=x;else delete l[h.id];if(!Object.keys(l).length)delete st.log[s];save()}
+/* every scheduled day from start up to today (today counts only when done) */
+function days(h){const a=[],d=par(h.s),e=par(TD());for(;d<=e;d.setDate(d.getDate()+1)){const s=iso(d);if(sch(h,s)&&(s<TD()||done(h,s)||fl(h,s)))a.push(s)}return a}
+function stats(h){const a=days(h),ok=a.filter(s=>done(h,s)),fail=a.length-ok.length;let cur=0,best=0,n=0;
+ a.forEach(s=>{if(done(h,s)){n++;best=Math.max(best,n)}else n=0});
+ for(let i=a.length-1;i>=0&&done(h,a[i]);i--)cur++;
+ const tot=ok.reduce((t,s)=>t+(h.ty==='num'?val(h,s):1),0),d0=par(h.s),now=new Date(),mo=(now.getFullYear()-d0.getFullYear())*12+now.getMonth()-d0.getMonth()+1;
+ return{n:a.length,ok:ok.length,fail,cur,best,tot,da:a.length?tot/a.length:0,ma:tot/mo,pct:a.length?Math.round(100*ok.length/a.length):0}}
+const f=x=>Number.isInteger(x)?x:x.toFixed(1);
+function cell(h,s){const d=par(s).getDate(),ok=done(h,s),inR=s>=h.s&&s<=TD()&&sch(h,s);
+ if(!inR)return`<button class="dc off" data-a="day" data-s="${s}">${d}</button>`;
+ if(ok){if(h.ty==='num'){const r=Math.min(1,val(h,s)/(h.tg||1)),bg=`hsl(145,55%,${86-48*r}%)`;return`<button class="dc big" data-a="day" data-s="${s}" style="background:${bg};border-color:${bg};color:${r>.5?'#fff':'#0b3d22'};font-weight:800"><i>${d}</i>${f(val(h,s))}</button>`}
+  return`<button class="dc ok" data-a="day" data-s="${s}"><i>${d}</i>✓</button>`}
+ return s===TD()&&!fl(h,s)?`<button class="dc td" data-a="day" data-s="${s}">${d}</button>`:`<button class="dc no" data-a="day" data-s="${s}"><i>${d}</i>✗</button>`}
+function monthGrid(h){const y=cm.getFullYear(),m=cm.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
+ let g='MTWTFSS'.split('').map(x=>`<div class="dn">${x}</div>`).join('')+'<i class="dc pad"></i>'.repeat(off);
+ for(let i=1;i<=n;i++)g+=cell(h,iso(new Date(y,m,i)));return g}
+const mhead=()=>`<div class="mh"><button class="ib" data-a="mo" data-n="-1" aria-label="Previous month">‹</button><b>${MN[cm.getMonth()]} ${cm.getFullYear()}</b><button class="ib" data-a="mo" data-n="1" aria-label="Next month">›</button></div>`;
+const TK='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>',CR='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+function card(h){const s=selDay,sc=sch(h,s),dn=done(h,s),f=fl(h,s),k=stats(h).cur;
+ return`<div class="r ${dn?'d':''}" data-a="open" data-id="${h.id}"><div class="grow"><b>${E(h.e)} ${E(h.n)}</b><small>${dn&&h.ty==='num'?val(h,s)+' '+E(h.u)+' · ':''}${k?k+' day streak':'No streak yet'}${h.ty==='num'&&!dn?' · goal '+h.tg+' '+E(h.u):''}</small></div>`+
+ (sc?`<div class="act"><button class="rb y ${dn?'on':''}" data-a="yes" data-id="${h.id}" aria-label="Done: ${E(h.n)}">${TK}</button><button class="rb n ${f?'on':''}" data-a="no" data-id="${h.id}" aria-label="Missed: ${E(h.n)}">${CR}</button></div>`:'<small class="mu">Rest day</small>')+`</div>`}
+function vToday(){const t=par(selDay),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));let w='';
+ for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const s=iso(d);w+=`<button class="${s===selDay?'on':''}" data-a="sel" data-s="${s}">${d.toLocaleDateString('en',{weekday:'short'})}<b>${d.getDate()}</b></button>`}
+ const hs=st.habits.filter(h=>sch(h,selDay)),dn=hs.filter(h=>done(h,selDay)).length,n=hs.length;
+ const head=selDay===TD()?'Today.':par(selDay).toLocaleDateString('en',{weekday:'long'})+'.';
+ return`<div class="wk">${w}</div><h1>${head}<br>${n?dn+' / '+n+' done':'Nothing planned'}</h1><p class="sub">${par(selDay).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})} · tap ✓ if done, ✗ if missed</p>`+(st.habits.length?st.habits.map(card).join(''):'<div class="empty">No habits yet. Tap + to add one.</div>')}
+function vHabits(){return`<h1>Your habits.</h1>`+(st.habits.length?st.habits.map(h=>{const s=stats(h);return`<div class="item" data-a="open" data-id="${h.id}"><div class="em">${h.e}</div><div class="grow"><b>${E(h.n)}</b><small>${s.ok} done · ${s.fail} missed · ${s.pct}%</small></div><span class="mu" style="font-size:22px">›</span></div>`}).join(''):'<div class="empty">No habits yet. Tap + to add one.</div>')}
+function vDetail(){const h=H(v.id),s=stats(h),p=s.n?100*s.ok/s.n:0,u=h.ty==='num'?' '+E(h.u):'';
+ return`<div class="top"><button class="ib" data-a="back" aria-label="Back">←</button><h1>${h.e} ${E(h.n)}</h1><button class="ib"  data-a="edit" data-id="${h.id}">Edit</button></div>
+ <div class="box">${mhead()}<div class="cal">${monthGrid(h)}</div><p class="mu" style="margin:10px 0 0;font-size:12px">Green = done · Red ✗ = missed${h.ty==='num'?' · darker green = bigger number':''} · tap a day to change it</p></div>
+ <h2>Since ${par(h.s).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'})}</h2>
+ <div class="box"><b>${s.ok} completed · ${s.fail} missed</b> <span class="mu">of ${s.n} days</span><div class="bar"><div style="width:${p}%;background:var(--gr)"></div><div style="width:${s.n?100-p:100}%;background:${s.n?'var(--rd)':'var(--bg2)'}"></div></div><span class="mu">${s.pct}% completion</span></div>
+ <div class="grid" style="margin-top:8px"><div class="box"><b>${s.cur}</b><span>current streak (days)</span></div><div class="box"><b>${s.best}</b><span>best streak (days)</span></div>
+ <div class="box"><b>${f(s.tot)}${h.ty==='num'?'':'×'}</b><span>total${u||' check-ins'}</span></div><div class="box"><b>${f(+s.da.toFixed(2))}</b><span>daily average${u}</span></div>
+ <div class="box"><b>${f(+s.ma.toFixed(1))}</b><span>monthly average${u}</span></div><div class="box"><b>${MN[cm.getMonth()]}</b><span>${(()=>{let o=0,x=0;const y=cm.getFullYear(),m=cm.getMonth();for(let i=1;i<=31;i++){const dt=new Date(y,m,i);if(dt.getMonth()!==m)break;const q=iso(dt);if(q<h.s||q>TD()||!sch(h,q))continue;if(done(h,q))o++;else if(q<TD())x++}return o+' done · '+x+' missed'})()}</span></div></div>`}
+function vOver(){const y=cm.getFullYear(),m=cm.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;let g='MTWTFSS'.split('').map(x=>`<div class="dn">${x}</div>`).join('')+'<i class="dc pad"></i>'.repeat(off),T=0,A=0;
+ for(let i=1;i<=n;i++){const s=iso(new Date(y,m,i)),hs=st.habits.filter(h=>sch(h,s)&&s>=h.s),d=hs.filter(h=>done(h,s)).length;
+  if(s>TD()||!hs.length){g+=`<div class="dc off">${i}</div>`;continue}T+=hs.length;A+=d;const r=d/hs.length;
+  g+=d?`<div class="dc" style="background:hsl(145,55%,${86-48*r}%);border-color:transparent;color:${r>.5?'#fff':'#0b3d22'};font-weight:700">${i}</div>`:`<div class="dc no">${i}</div>`}
+ return`<h1>Overview</h1><div class="box">${mhead()}<div class="cal">${g}</div></div><div class="grid" style="margin-top:8px"><div class="box"><b>${T?Math.round(100*A/T):0}%</b><span>done this month</span></div><div class="box"><b>${A}</b><span>check-ins this month</span></div></div>
+ <h2>Averages per habit</h2>`+st.habits.map(h=>{const s=stats(h);return`<div class="item" data-a="open" data-id="${h.id}"><div class="em">${h.e}</div><div class="grow"><b>${E(h.n)}</b><small>${f(+s.da.toFixed(2))}/day · ${f(+s.ma.toFixed(1))}/month · ${s.pct}%</small></div></div>`}).join('')}
+function render(){const m=document.getElementById('m'),sc=m.scrollTop;m.innerHTML=v.t==='today'?vToday():v.t==='habits'?vHabits():v.t==='over'?vOver():vDetail();m.scrollTop=sc;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===v.t||(v.t==='detail'&&b.dataset.t==='habits')));document.getElementById('fab').style.display=v.t==='detail'||v.t==='over'?'none':''}
+function open(h){sheet=document.createElement('div');sheet.className='sheet';sheet.innerHTML=`<div class="sh">${h}</div>`;document.getElementById('app').appendChild(sheet);return sheet.firstChild}
+const shut=()=>{if(sheet)sheet.remove();sheet=null;render()};
+function numSheet(h,s){const o=open(`<b style="font-size:17px">${h.e} ${E(h.n)}</b><p class="mu" style="margin:2px 0 8px">${par(s).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'})}</p><label>How many ${E(h.u)||'today'}? (goal ${h.tg})</label><input type="number" id="nv" min="0" step="any" inputmode="decimal" value="${val(h,s)||''}"><div style="display:grid;gap:8px;margin-top:14px"><button class="btn" id="ns">Save</button><button class="btn o" id="nx">Cancel</button></div>`);
+ o.querySelector('#nv').focus();o.querySelector('#ns').onclick=()=>{const q=Math.max(0,parseFloat(o.querySelector('#nv').value)||0);setVal(h,s,q);shut();if(q>0)burst('y')};o.querySelector('#nx').onclick=shut}
+function burst(k){const o=document.createElement('div');o.className='fx '+k;o.innerHTML=`<div class="c"><svg viewBox="0 0 24 24"><path d="${k==='y'?'M4 12.5l5 5L20 6.5':'M6 6l12 12M18 6L6 18'}" pathLength="100"/></svg></div>`;document.getElementById('app').appendChild(o);setTimeout(()=>o.remove(),950);if(navigator.vibrate)navigator.vibrate(k==='y'?20:[30,40,30])}
+function act(h,k){const s=selDay;if(s>TD())return;
+ if(k==='y'){if(done(h,s)){setVal(h,s,0);render()}else if(h.ty==='num')numSheet(h,s);else{setVal(h,s,1);burst('y');render()}}
+ else{if(fl(h,s))setVal(h,s,0);else{setVal(h,s,-1);burst('n')}render()}}
+function logDay(h,s){if(s>TD())return;if(h.ty==='num')numSheet(h,s);else{setVal(h,s,done(h,s)?0:1);render()}}
+function editSheet(h0){const h=h0?JSON.parse(JSON.stringify(h0)):{id:0,n:'',e:'💧',ty:'chk',u:'',tg:1,d:[0,1,2,3,4,5,6],s:TD()},dn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],ix=[1,2,3,4,5,6,0];
+ const o=open('');const draw=()=>{o.innerHTML=`<b style="font-size:18px">${h0?'Edit habit':'New habit'}</b><label>Name</label><input type="text" id="n" maxlength="40" value="${E(h.n)}" placeholder="e.g. Drink water">
+ <label>Icon</label><div class="row">${EMO.map(e=>`<button class="chip ${h.e===e?'on':''}" data-e="${e}">${e}</button>`).join('')}</div>
+ <label>Type</label><div class="row"><button class="chip ${h.ty==='chk'?'on':''}" data-ty="chk" style="padding:0 14px">Yes / No</button><button class="chip ${h.ty==='num'?'on':''}" data-ty="num" style="padding:0 14px">Number (measurable)</button></div>
+ ${h.ty==='num'?`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><div style="flex:1"><label style="margin-top:4px">Unit</label><input type="text" id="u" value="${E(h.u)}" placeholder="glasses, km, pages"></div><div style="flex:1"><label style="margin-top:4px">Daily goal</label><input type="number" id="tg" min="1" value="${h.tg}"></div></div>`:''}
+ <label>Repeat on</label><div class="row">${dn.map((x,i)=>`<button class="chip ${h.d.includes(ix[i])?'on':''}" data-dy="${ix[i]}">${x}</button>`).join('')}</div>
+ <label>Start date</label><input type="date" id="sd" value="${h.s}" max="${TD()}">
+ <div style="display:grid;gap:8px;margin-top:18px"><button class="btn" id="sv">Save habit</button><button class="btn o" id="cn">Cancel</button>${h0?'<button class="btn d" id="dl">Delete habit</button>':''}</div>`};
+ const rd=()=>{const g=x=>o.querySelector(x);h.n=g('#n').value;if(g('#u')){h.u=g('#u').value;h.tg=Math.max(1,+g('#tg').value||1)}h.s=g('#sd').value||TD()};draw();
+ o.onclick=e=>{const t=e.target.closest('button');if(!t)return;rd();
+  if(t.dataset.e){h.e=t.dataset.e;draw()}else if(t.dataset.ty){h.ty=t.dataset.ty;if(h.ty==='chk')h.tg=1;draw()}else if(t.dataset.dy){const d=+t.dataset.dy;h.d=h.d.includes(d)?h.d.filter(x=>x!==d):[...h.d,d];draw()}
+  else if(t.id==='cn')shut();else if(t.id==='dl'){if(confirm('Delete this habit and all its history?')){st.habits=st.habits.filter(x=>x.id!==h.id);Object.values(st.log).forEach(l=>delete l[h.id]);save();v={t:'habits'};shut()}}
+  else if(t.id==='sv'){if(!h.n.trim()){o.querySelector('#n').focus();return}if(!h.d.length){alert('Pick at least one day.');return}h.n=h.n.trim();if(!h.id){h.id=Date.now();st.habits.push(h)}else st.habits=st.habits.map(x=>x.id===h.id?h:x);save();shut()}}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],.tab,#fab');if(!t||t.closest('.sheet'))return;
+ if(t.id==='fab')return editSheet();if(t.dataset.t){v={t:t.dataset.t};cm=new Date();return render()}
+ const a=t.dataset.a,h=H(+t.dataset.id);
+ if(a==='yes'||a==='no'){e.stopPropagation();act(h,a==='yes'?'y':'n')}else if(a==='open'){v={t:'detail',id:h.id};cm=new Date();render()}else if(a==='back'){v={t:'habits'};render()}
+ else if(a==='sel'){selDay=t.dataset.s;render()}else if(a==='mo'){cm=new Date(cm.getFullYear(),cm.getMonth()+ +t.dataset.n,1);render()}
+ else if(a==='edit')editSheet(h);else if(a==='day')logDay(H(v.id),t.dataset.s)});
+render();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
