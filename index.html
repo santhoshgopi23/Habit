@@ -13,29 +13,30 @@ body{background:#d9d6cb;color:var(--ink);font:500 15px/1.4 Inter,system-ui,-appl
 button,input{font:inherit;color:inherit;touch-action:manipulation}
 #app{width:100%;max-width:480px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
 #app:before{content:"";display:block;height:env(safe-area-inset-top,0px);background:var(--gr);flex:none}
+main,.shx{zoom:var(--z,1)}
 main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 110px;-webkit-overflow-scrolling:touch}
-h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px;line-height:1.1}h2{font-size:16px;font-weight:700;margin:20px 0 8px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px;line-height:1.1}h2{font-size:16px;font-weight:700;margin:20px 0 8px}
 .mu{color:var(--mu)}small{font-size:13px;color:var(--mu)}.cap{display:block;font-size:11.5px;font-weight:600;letter-spacing:.09em;color:var(--mu);text-transform:uppercase}
 .ws{display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:4px}.ws i{width:11px;height:11px;border-radius:50%;background:#6366f1;display:inline-block}
-.tt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}.tt p{margin:0;color:var(--mu);font-size:15px}
-.add{width:46px;height:40px;border-radius:9px;border:0;background:var(--gr);color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:none}
-.wk{display:flex;gap:5px;margin-bottom:14px}.wk button{flex:1;border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:7px 0;font-weight:700;font-size:16px;line-height:1.15;cursor:pointer}.wk button small{display:block;font-size:11px;font-weight:600}
+.tt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}.tt p{margin:0;color:var(--mu);font-size:14px}
+.add{width:40px;height:34px;border-radius:9px;border:0;background:var(--gr);color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:none}
+.wk{display:flex;gap:4px;margin-bottom:10px}.wk button{flex:1;border:1px solid var(--ln);background:var(--card);border-radius:10px;padding:5px 0;font-weight:700;font-size:14px;line-height:1.15;cursor:pointer}.wk button small{display:block;font-size:10px;font-weight:600}
 .wk button.on{background:var(--gr);border-color:var(--gr);color:#fff}.wk button.on small{color:#cfe6d9}.wk button i{display:block;width:5px;height:5px;border-radius:50%;margin:3px auto 0;background:transparent}.wk button i.k{background:var(--gr)}.wk button.on i.k{background:#a7d8bf}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh)}
-.sm{padding:16px;margin-bottom:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:6px}.big.g{color:var(--gr)}
-.pb{height:7px;background:var(--soft);border-radius:4px;overflow:hidden;margin:14px 0 0}.pb i{display:block;height:100%;background:var(--gr);transition:width .3s}
+.sm{padding:11px 14px;margin-bottom:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:3px}.big.g{color:var(--gr)}
+.pb{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:9px 0 0}.pb i{display:block;height:100%;background:var(--gr);transition:width .3s}
 .lk{display:flex;align-items:center;gap:8px;border-top:1px solid var(--ln);margin-top:14px;padding-top:12px;font-size:14px}.lk span{flex:1}
-.sec{margin-bottom:14px;overflow:hidden}.sh0{display:flex;align-items:center;gap:12px;padding:18px 16px;cursor:pointer;border:0;background:none;width:100%;text-align:left;font-size:18px;font-weight:600}
-.sh0 b{font-weight:600}.sh0 .badge{background:var(--soft);border-radius:8px;padding:2px 10px;font-size:15px;font-weight:500;color:var(--mu)}.sh0 .amt{margin-left:auto;font-weight:700}
-.sh0 svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.sh0.cl svg{transform:rotate(180deg)}
-.body{background:var(--bg);border-top:1px solid var(--ln);padding:14px 10px 4px}
-.ic{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--ln);border-left:5px solid var(--c,#94a3b8);border-radius:16px;box-shadow:var(--sh);padding:14px 12px;margin-bottom:12px;cursor:pointer}
-.tile{width:46px;height:46px;border-radius:13px;background:var(--bg);display:grid;place-items:center;font-size:22px;flex:none}
-.g{flex:1;min-width:0}.g b{display:block;font-size:17px;font-weight:600;line-height:1.25}.g .l2{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}.g .l3{font-size:13px;color:var(--mu);margin-top:3px}
-.chip{display:inline-block;padding:2px 9px;border-radius:7px;font-size:12.5px;font-weight:600;background:var(--soft);color:var(--mu)}.chip.d{background:var(--gl);color:var(--gt)}.chip.m{background:var(--rl);color:var(--rt)}
-.bs{display:flex;flex-direction:column;gap:6px;flex:none}
-.bt{width:44px;height:36px;border-radius:10px;border:1.5px solid var(--ln);background:var(--card);color:var(--mu);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .1s}
-.bt:active{transform:scale(.9)}.bt svg{width:19px;height:19px;stroke:currentColor;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sec{margin-bottom:10px;overflow:hidden}.sh0{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;border:0;background:none;width:100%;text-align:left;font-size:16px;font-weight:600}
+.sh0 b{font-weight:600}.sh0 .badge{background:var(--soft);border-radius:7px;padding:1px 8px;font-size:13px;font-weight:500;color:var(--mu)}.sh0 .amt{margin-left:auto;font-weight:700}
+.sh0 svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.sh0.cl svg{transform:rotate(180deg)}
+.body{background:var(--bg);border-top:1px solid var(--ln);padding:10px 8px 1px}
+.ic{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--c,#94a3b8);border-radius:13px;box-shadow:var(--sh);padding:9px 10px;margin-bottom:8px;cursor:pointer}
+.tile{width:38px;height:38px;border-radius:11px;background:var(--bg);display:grid;place-items:center;font-size:19px;flex:none}
+.g{flex:1;min-width:0}.g b{display:block;font-size:15px;font-weight:600;line-height:1.25}.g .l2{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}.g .l2 small{font-size:12px}.g .l3{font-size:12px;color:var(--mu);margin-top:2px}
+.chip{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11.5px;font-weight:600;background:var(--soft);color:var(--mu)}.chip.d{background:var(--gl);color:var(--gt)}.chip.m{background:var(--rl);color:var(--rt)}
+.bs{display:flex;flex-direction:column;gap:5px;flex:none}
+.bt{width:42px;height:31px;border-radius:9px;border:1.5px solid var(--ln);background:var(--card);color:var(--mu);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .1s}
+.bt:active{transform:scale(.9)}.bt svg{width:17px;height:17px;stroke:currentColor;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .bt.y.on{background:var(--gr);border-color:var(--gr);color:#fff}.bt.n.on{background:var(--rd);border-color:var(--rd);color:#fff}
 .btn{display:block;width:100%;border:0;background:var(--gr);color:#fff;border-radius:12px;padding:14px;font-weight:600;font-size:16px;cursor:pointer}
 .btn.o{background:var(--card);color:var(--ink);border:1.5px solid var(--ln)}.btn.d{background:var(--card);color:var(--rt);border:1.5px solid var(--ln)}.btn.r2{background:var(--rd)}
@@ -46,12 +47,17 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px;line-he
 .ib{border:1px solid var(--ln);background:var(--card);border-radius:10px;min-width:42px;height:42px;font-weight:700;padding:0 12px;cursor:pointer;box-shadow:var(--sh)}
 .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.mh b{font-size:17px;font-weight:600}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dn{text-align:center;font-size:12px;color:var(--mu);font-weight:600}
-.dc{aspect-ratio:1;border:0;border-radius:10px;background:var(--soft);color:var(--ink);font-weight:600;font-size:14px;padding:0;position:relative;display:grid;place-items:center;cursor:pointer}
-.dc i{position:absolute;left:5px;top:2px;font-size:9px;font-style:normal;font-weight:600;opacity:.8}
-.dc.ok{background:var(--gr);color:#fff;font-size:17px}.dc.no{background:var(--rl);color:var(--rd);font-size:17px}.dc.off{background:transparent;color:#b3b0a5;cursor:default}.dc.td{outline:2px solid var(--ink);outline-offset:-2px}.dc.pad{visibility:hidden}.dc.big{font-size:13px;font-weight:700}
-.leg{font-size:12.5px;color:var(--mu);margin:12px 0 0}
+.dc{aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--mu);font-weight:700;font-size:14px;padding:0;position:relative;display:grid;place-items:center;cursor:pointer}
+.dc i{position:absolute;left:5px;top:3px;font-size:9.5px;font-style:normal;font-weight:600;color:var(--mu);opacity:.85}
+.dc.ok{color:var(--gr);font-size:0}.dc.ok:before{content:"✓";font-size:24px;font-weight:800;line-height:1}
+.dc.no{color:var(--rd);font-size:0}.dc.no:before{content:"✗";font-size:24px;font-weight:800;line-height:1}
+.dc.no.big{font-size:15px}.dc.no.big:before{content:none}
+.dc.big{font-size:15px;font-weight:800;color:var(--gr)}
+.dc.part{color:var(--gr);font-size:12.5px;font-weight:800}
+.dc.off{color:#b3b0a5;font-weight:600;cursor:default}.dc.td{background:var(--soft);color:var(--ink)}.dc.sel{outline:2px solid var(--ink);outline-offset:-2px}.dc.pad{visibility:hidden}
+.leg{font-size:12px;color:var(--mu);margin:10px 0 0}
 .bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0;background:var(--soft)}.bar div{height:100%}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{padding:14px}.grid b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:4px}.grid span{font-size:13px;color:var(--mu)}
+.chp.sm2{height:34px;min-width:44px;font-size:13px;padding:0 10px;border-radius:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tg{gap:8px}.tl{padding:11px 12px!important}.tl span{font-size:12px!important}.tl b{font-size:17px!important;margin-top:2px!important}.tl small{display:block;font-size:11.5px}.grid .card{padding:14px}.grid b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:4px}.grid span{font-size:13px;color:var(--mu)}
 .st{display:flex;align-items:center;gap:12px}.st .ti{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none}.st b{font-size:24px;font-weight:700;display:block;line-height:1.2}.st small{display:block}
 .lc{padding:16px}.lc .cap{margin-bottom:12px}
 .lr{margin-bottom:14px}.lr .t{display:flex;align-items:center;gap:10px;font-size:16px}.lr .sq{width:14px;height:14px;border-radius:4px;flex:none}.lr .t span{flex:1}.lr .t em{font-style:normal;color:var(--mu);font-size:14px}.lr .t b{font-weight:700;min-width:70px;text-align:right}
@@ -108,6 +114,9 @@ function clean(x){const o={habits:[],log:{}};if(!x||typeof x!=='object')return o
  return o}
 function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){return clean(null)}}
 let warned=false;function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){if(!warned){warned=true;toast('Could not save on this device. Use More → Backup.')}}}
+let cfg={fs:'m',avg:7},ex={};try{const c=JSON.parse(localStorage.getItem('streaks-cfg'));if(c&&['s','m','l'].includes(c.fs))cfg.fs=c.fs;if(c&&Number.isInteger(c.avg)&&c.avg>=0&&c.avg<=3650)cfg.avg=c.avg}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem('streaks-cfg',JSON.stringify(cfg))}catch(e){}};
+const ZM={s:.86,m:1,l:1.14};function applyCfg(){document.documentElement.style.setProperty('--z',ZM[cfg.fs])}applyCfg();
 let st=load(),v={t:'today'},selDay=TD(),cm=new Date(),sheet=null,lastTD=TD(),tt=null,dip=null,shut={};
 const H=id=>st.habits.find(h=>h.id===id),val=(h,s)=>{const x=(st.log[s]||{})[h.id];return x===undefined?null:x};
 const inRange=(h,x)=>(h.mn===null||x>=h.mn)&&(h.mx===null||x<=h.mx);
@@ -140,7 +149,7 @@ function vHabits(){return titleRow('Habits','Your habits, goals and streaks',1)+
 const ratio=(h,x)=>{let r;if(h.mn!==null&&h.mx!==null&&h.mx>h.mn)r=(x-h.mn)/(h.mx-h.mn);else if(h.mn!==null)r=h.mn>0?(x/h.mn-1)*2:1;else r=h.mx>0?1-x/h.mx:1;return Math.max(0,Math.min(1,r))};
 function cell(h,s){const d=par(s).getDate(),x=val(h,s),inR=s>=h.s&&s<=TD()&&sch(h,s);
  if(!inR)return`<button class="dc off" data-a="day" data-s="${s}" aria-label="${s}">${d}</button>`;
- if(x!==null&&x!==-1&&h.ty==='num'){if(inRange(h,x)){const r=ratio(h,x);return`<button class="dc big" data-a="day" data-s="${s}" style="background:hsl(152,42%,${70-32*r}%);color:${r>.45?'#fff':'#12352a'}"><i>${d}</i>${f(x)}</button>`}
+ if(x!==null&&x!==-1&&h.ty==='num'){if(inRange(h,x)){const r=ratio(h,x);return`<button class="dc big" data-a="day" data-s="${s}" style="color:hsl(152,${45+15*r}%,${46-20*r}%)"><i>${d}</i>${f(x)}</button>`}
   return`<button class="dc big no" data-a="day" data-s="${s}"><i>${d}</i>${f(x)}</button>`}
  if(x!==null&&x>0)return`<button class="dc ok" data-a="day" data-s="${s}"><i>${d}</i>✓</button>`;
  if(x===-1||s<TD())return`<button class="dc no" data-a="day" data-s="${s}"><i>${d}</i>✗</button>`;
@@ -148,19 +157,56 @@ function cell(h,s){const d=par(s).getDate(),x=val(h,s),inR=s>=h.s&&s<=TD()&&sch(
 const mhead=()=>`<div class="mh"><button class="ib" data-a="mo" data-n="-1" aria-label="Previous month">‹</button><b>${MN[cm.getMonth()]} ${cm.getFullYear()}</b><button class="ib" data-a="mo" data-n="1" aria-label="Next month">›</button></div>`;
 function grid(fn){const y=cm.getFullYear(),m=cm.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;let g='MTWTFSS'.split('').map(x=>`<div class="dn">${x}</div>`).join('')+'<i class="dc pad"></i>'.repeat(off);for(let i=1;i<=n;i++)g+=fn(iso(new Date(y,m,i)),i);return g}
 function monthAgg(h,y,m){let o=0,x=0;for(let i=1;i<=31;i++){const dt=new Date(y,m,i);if(dt.getMonth()!==m)break;const q=iso(dt);if(q<h.s||!sch(h,q))continue;if(q>TD())break;if(done(h,q))o++;else if(q<TD()||val(h,q)!==null)x++}return[o,x]}
-function vDetail(){const h=H(v.id);if(!h){v={t:'habits'};return vHabits()}const s=stats(h),p=s.n?100*s.ok/s.n:0,u=h.ty==='num'?' '+E(h.u):'',mc=monthAgg(h,cm.getFullYear(),cm.getMonth());
+function runs(h){const a=days(h),r=[];let c=null;a.forEach(s=>{if(done(h,s)){if(!c)c={n:0,from:s,to:s};c.n++;c.to=s}else if(c){r.push(c);c=null}});if(c)r.push(c);return r}
+const fd=s=>par(s).toLocaleDateString('en',{day:'numeric',month:'short'}),DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function wdStats(h){const o=[0,1,2,3,4,5,6].map(()=>[0,0]);days(h).forEach(s=>{const d=par(s).getDay();o[d][1]++;if(done(h,s))o[d][0]++});return o}
+function lastStat(h,n){const e=par(TD()),b=new Date(e);b.setDate(b.getDate()-n+1);let ok=0,t=0;days(h).forEach(s=>{const d=par(s);if(d>=b&&d<=e){t++;if(done(h,s))ok++}});return[ok,t]}
+function dualSvg(M){const mx=Math.max(4,...M.map(m=>Math.max(m.o,m.x))),W=300,Ht=120,L=26,bw=(W-L)/M.length;let sv=`<svg viewBox="0 0 ${W} ${Ht+20}" width="100%" role="img" aria-label="Done and missed per month">`;
+ for(let i=0;i<=3;i++){const y=Ht-i*Ht/3;sv+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#e8e5dc"/><text x="${L-5}" y="${y+3}" text-anchor="end" font-size="9" fill="#6d716b">${Math.round(mx*i/3)}</text>`}
+ M.forEach((m,i)=>{const x0=L+i*bw+bw/2,h1=m.o/mx*Ht,h2=m.x/mx*Ht;sv+=`<rect x="${x0-9}" y="${Ht-h1}" width="8" height="${h1}" rx="2" fill="#2d6a4a"/><rect x="${x0+1}" y="${Ht-h2}" width="8" height="${h2}" rx="2" fill="#c0392b"/><text x="${x0}" y="${Ht+13}" text-anchor="middle" font-size="9.5" fill="#6d716b">${m.l}</text>`});return sv+'</svg>'}
+function wdSvg(w){const W=300,Ht=100,L=26,bw=(W-L)/7,ord=[1,2,3,4,5,6,0];let sv=`<svg viewBox="0 0 ${W} ${Ht+20}" width="100%" role="img" aria-label="Completion by weekday">`;
+ [0,50,100].forEach(p=>{const y=Ht-p*Ht/100;sv+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#e8e5dc"/><text x="${L-5}" y="${y+3}" text-anchor="end" font-size="9" fill="#6d716b">${p}%</text>`});
+ ord.forEach((d,i)=>{const t=w[d][1],p=t?100*w[d][0]/t:0,x0=L+i*bw+bw/2,hh=p/100*Ht;sv+=`<rect x="${x0-9}" y="${Ht-hh}" width="18" height="${hh}" rx="3" fill="${t?'#2d6a4a':'#e8e5dc'}"/>${t?`<text x="${x0}" y="${Ht-hh-3}" text-anchor="middle" font-size="8.5" fill="#1c201d">${Math.round(p)}</text>`:''}<text x="${x0}" y="${Ht+13}" text-anchor="middle" font-size="9.5" fill="#6d716b">${DW[d]}</text>`});return sv+'</svg>'}
+function valSvg(h){const N=30,e=par(TD()),pts=[];for(let i=N-1;i>=0;i--){const d=new Date(e);d.setDate(e.getDate()-i);const q=iso(d),x=val(h,q);pts.push({q,x:x!==null&&x>=0?x:null,d:d.getDate()})}
+ const vals=pts.filter(p=>p.x!==null).map(p=>p.x);if(!vals.length)return'<p class="mu" style="margin:6px 0 0">No numbers logged in the last 30 days yet.</p>';
+ const top=Math.max(...vals,h.mx||0,h.mn||0,1)*1.15,W=300,Ht=120,L=28,bw=(W-L)/N;let sv=`<svg viewBox="0 0 ${W} ${Ht+18}" width="100%" role="img" aria-label="Values in the last 30 days">`;
+ for(let i=0;i<=3;i++){const y=Ht-i*Ht/3;sv+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#e8e5dc"/><text x="${L-5}" y="${y+3}" text-anchor="end" font-size="9" fill="#6d716b">${f(+(top*i/3).toFixed(1))}</text>`}
+ const Y=x=>Ht-x/top*Ht;if(h.mn!==null&&h.mx!==null)sv+=`<rect x="${L}" y="${Y(h.mx)}" width="${W-L}" height="${Math.max(1,Y(h.mn)-Y(h.mx))}" fill="#2d6a4a" opacity=".12"/>`;
+ if(h.mn!==null)sv+=`<line x1="${L}" x2="${W}" y1="${Y(h.mn)}" y2="${Y(h.mn)}" stroke="#2d6a4a" stroke-dasharray="4 3"/>`;if(h.mx!==null)sv+=`<line x1="${L}" x2="${W}" y1="${Y(h.mx)}" y2="${Y(h.mx)}" stroke="#c0392b" stroke-dasharray="4 3"/>`;
+ pts.forEach((p,i)=>{const x0=L+i*bw+bw/2;if(p.x!==null){const hh=p.x/top*Ht;sv+=`<rect x="${x0-3}" y="${Ht-hh}" width="6" height="${Math.max(1,hh)}" rx="2" fill="${inRange(h,p.x)?'#2d6a4a':'#c0392b'}"/>`}if(i%6===0||i===N-1)sv+=`<text x="${x0}" y="${Ht+13}" text-anchor="middle" font-size="9" fill="#6d716b">${p.d}</text>`});return sv+'</svg>'}
+const tl=(l,b,s2)=>`<div class="card tl"><span>${l}</span><b>${b}</b>${s2?`<small>${s2}</small>`:''}</div>`;
+const AVO=[7,10,14,30,0];
+const avChips=()=>AVO.map(n=>`<button class="chp sm2 ${cfg.avg===n?'on':''}" data-a="av" data-n="${n}">${n?n+'d':'All'}</button>`).join('')+`<button class="chp sm2 ${AVO.includes(cfg.avg)?'':'on'}" data-a="avc">${AVO.includes(cfg.avg)?'Custom':cfg.avg+'d'}</button>`;
+function pstat(h,n){const e=par(TD());let b=null;if(n>0){b=new Date(e);b.setDate(e.getDate()-n+1)}let ok=0,t=0,tot=0;const vals=[];days(h).forEach(q=>{if(b&&par(q)<b)return;t++;if(done(h,q))ok++;const x=val(h,q);if(h.ty==='num'&&x!==null&&x>=0){tot+=x;vals.push(x)}else if(h.ty==='chk'&&x===1)tot++});return{t,ok,fail:t-ok,tot,vals,avg:vals.length?tot/vals.length:0,rate:t?Math.round(100*ok/t):0}}
+function avgCard(h){const n=cfg.avg,p=pstat(h,n),u=h.ty==='num'?' '+E(h.u):'',main=h.ty==='num'?(p.vals.length?f(+p.avg.toFixed(2))+u:'–'):p.rate+'%';
+ return`<div class="card lc" style="padding:14px;margin-top:10px"><span class="cap" style="margin-bottom:8px">Average · ${n?'last '+n+' days':'all time'}</span><div class="row" style="gap:5px;margin-bottom:12px">${avChips()}</div><div class="two"><div><b class="big g">${main}</b><small>${h.ty==='num'?'average per logged day':'completion rate'}</small></div><div style="text-align:right"><b class="big">${f(+p.tot.toFixed(1))}${h.ty==='num'?'':'×'}</b><small>total${h.ty==='num'?u:' check-ins'}</small></div></div><div class="lk"><span>✓ ${p.ok} done · ✗ ${p.fail} missed${p.t?' · '+p.rate+'%':''}${h.ty==='num'&&p.vals.length?' · high '+f(Math.max(...p.vals))+' · low '+f(Math.min(...p.vals)):''}</span></div></div>`}
+function avgSheet(){const o=open(`<h3>Average period</h3><small>Show averages for the last N days.</small><label for="av">Number of days (1 – 3650)</label><input type="number" id="av" min="1" max="3650" step="1" inputmode="numeric" value="${cfg.avg||''}" placeholder="e.g. 21"><div class="stk"><button class="btn" id="avs">Apply</button><button class="btn o" id="avx">Cancel</button></div>`),i=o.querySelector('#av');setTimeout(()=>i.focus(),50);
+ const go=()=>{const n=Math.round(parseFloat(i.value));if(!isFinite(n)||n<1||n>3650){toast('Enter a number from 1 to 3650.');return}cfg.avg=n;saveCfg();closeSheet()};o.querySelector('#avs').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};o.querySelector('#avx').onclick=()=>closeSheet()}
+function vDetail(){const h=H(v.id);if(!h){v={t:'habits'};return vHabits()}const s=stats(h),p=s.n?100*s.ok/s.n:0,u=h.ty==='num'?' '+E(h.u):'',mc=monthAgg(h,cm.getFullYear(),cm.getMonth()),R=runs(h),lg=R.slice().sort((a,b)=>b.n-a.n||(a.to<b.to?1:-1)),L7=lastStat(h,7),L30=lastStat(h,30),W=wdStats(h);
+ const bd=W.map((x,i)=>[x[1]?x[0]/x[1]:-1,i]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0])[0],wd=W.map((x,i)=>[x[1]?x[0]/x[1]:2,i,x[1]]).filter(x=>x[2]>0).sort((a,b)=>a[0]-b[0])[0];
+ const now=new Date(),M=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),a=monthAgg(h,d.getFullYear(),d.getMonth());M.push({l:MN[d.getMonth()],o:a[0],x:a[1]})}
+ const lv=h.ty==='num'?days(h).map(q=>val(h,q)).filter(x=>x!==null&&x>=0):[],nOk=lv.filter(x=>inRange(h,x)).length;
+ const days0=Math.max(1,Math.round((par(TD())-par(h.s))/864e5)+1);
  return`<div class="top"><button class="ib" data-a="back" aria-label="Back">←</button><h1>${E(h.e)} ${E(h.n)}</h1><button class="ib" data-a="edit" data-id="${h.id}">Edit</button></div>
- ${h.ty==='num'?`<p class="mu" style="margin:-6px 0 12px">Goal: ${E(aim(h))}</p>`:''}
- <div class="card lc">${mhead()}<div class="cal">${grid(q=>cell(h,q))}</div><p class="leg">Green = reached your goal · red = missed or outside your range${h.ty==='num'?' · darker green = better':''} · tap a day to change it</p></div>
- <h2>Since ${par(h.s).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'})}</h2>
- <div class="card lc" style="padding:16px"><b>${s.ok} completed · ${s.fail} missed</b> <small>of ${s.n} days</small><div class="bar"><div style="width:${p}%;background:var(--gr)"></div><div style="width:${s.n?100-p:0}%;background:var(--rd)"></div></div><small>${s.pct}% completion</small></div>
- <div class="grid" style="margin-top:10px"><div class="card"><span>Current streak</span><b>${s.cur} days</b></div><div class="card"><span>Best streak</span><b>${s.best} days</b></div>
- <div class="card"><span>Total${u||' check-ins'}</span><b>${f(s.tot)}</b></div><div class="card"><span>Daily average${u}</span><b>${f(+s.da.toFixed(2))}</b></div>
- <div class="card"><span>Monthly average${u}</span><b>${f(+s.ma.toFixed(1))}</b></div><div class="card"><span>${MN[cm.getMonth()]}: done / missed</span><b>${mc[0]} / ${mc[1]}</b></div></div>`}
-function vCal(){let T=0,A=0;const g=grid((s,i)=>{const hs=st.habits.filter(h=>sch(h,s)&&s>=h.s);if(s>TD()||!hs.length)return`<button class="dc off" data-a="sel2" data-s="${s}">${i}</button>`;const d=hs.filter(h=>done(h,s)).length;T+=hs.length;A+=d;const r=d/hs.length,sl=s===selDay?'outline:2px solid var(--ink);outline-offset:-2px;':'';
-  return d?`<button class="dc" data-a="sel2" data-s="${s}" style="${sl}background:hsl(152,42%,${74-36*r}%);color:${r>.45?'#fff':'#12352a'}">${i}</button>`:`<button class="dc no" data-a="sel2" data-s="${s}" style="${sl}">${i}</button>`});
+ ${h.ty==='num'?`<p class="mu" style="margin:-6px 0 10px">Goal: ${E(aim(h))}</p>`:''}
+ <div class="card lc">${mhead()}<div class="cal">${grid(q=>cell(h,q))}</div><p class="leg">Green ✓ = done · red ✗ = missed${h.ty==='num'?' · numbers: green = inside your goal (darker = better), red = outside':''} · tap a day to change it</p></div>
+ <h2>Insights</h2>
+ <div class="card lc" style="padding:14px"><div class="two"><div><span class="cap">Current streak</span><b class="big g">${s.cur} day${s.cur===1?'':'s'}</b></div><div><span class="cap">Longest streak</span><b class="big" style="color:#2457a6">${s.best} day${s.best===1?'':'s'}</b>${lg[0]?`<small>${fd(lg[0].from)} → ${fd(lg[0].to)}</small>`:''}</div></div>
+ <div class="bar"><div style="width:${p}%;background:var(--gr)"></div><div style="width:${s.n?100-p:0}%;background:var(--rd)"></div></div><b>${s.ok} completed · ${s.fail} missed</b> <small>of ${s.n} days · ${s.pct}%</small></div>
+ ${avgCard(h)}<button class="btn o" data-a="ex" data-k="more" style="margin-top:10px;padding:11px">${ex.more?'Hide':'Show'} more insights</button>${ex.more?`<div class="grid tg" style="margin-top:10px">${tl('Since start',days0+' days','from '+par(h.s).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}${tl('Tracked days',s.n,'scheduled days so far')}${tl('Last 7 days',L7[1]?L7[0]+' / '+L7[1]:'–',L7[1]?Math.round(100*L7[0]/L7[1])+'% done':'')}${tl('Last 30 days',L30[1]?L30[0]+' / '+L30[1]:'–',L30[1]?Math.round(100*L30[0]/L30[1])+'% done':'')}
+ ${tl(MN[cm.getMonth()]+' done / missed',mc[0]+' / '+mc[1])}
+ ${tl('Best weekday',bd?DW[bd[1]]:'–',bd?Math.round(100*bd[0])+'% done':'')}${tl('Weakest weekday',wd?DW[wd[1]]:'–',wd&&wd[0]<=1?Math.round(100*wd[0])+'% done':'')}
+ ${h.ty==='num'?tl('Highest',lv.length?f(Math.max(...lv))+u:'–')+tl('Lowest',lv.length?f(Math.min(...lv))+u:'–')+tl('Average logged',lv.length?f(+(lv.reduce((a,b)=>a+b,0)/lv.length).toFixed(2))+u:'–')+tl('Days in your range',lv.length?nOk+' / '+lv.length:'–',lv.length?Math.round(100*nOk/lv.length)+'%':''):''}
+ ${tl('Streaks so far',R.length,R.length?'runs of 1+ days':'none yet')}${tl('Missed streak',(()=>{let m=0,c=0;days(h).forEach(q=>{if(done(h,q))c=0;else{c++;m=Math.max(m,c)}});return m+' day'+(m===1?'':'s')})(),'longest gap in a row')}</div>
+ <div class="card lc" style="margin-top:10px"><span class="cap">Monthly trend · done vs missed</span>${dualSvg(M)}<div class="row" style="gap:16px;margin-top:4px"><small><b style="color:var(--gr)">■</b> Done</small><small><b style="color:var(--rd)">■</b> Missed</small></div></div>
+ <div class="card lc" style="margin-top:10px"><span class="cap">Completion by weekday · %</span>${wdSvg(W)}</div>
+ ${h.ty==='num'?`<div class="card lc" style="margin-top:10px"><span class="cap">Last 30 days · ${E(h.u)||'values'}</span>${valSvg(h)}<p class="leg" style="margin-top:4px">Green bars are inside your goal, red bars are outside.${h.mn!==null?' Dashed green line = at least.':''}${h.mx!==null?' Dashed red line = at most.':''}</p></div>`:''}
+ <div class="card lc" style="margin-top:10px"><span class="cap">Longest streaks</span>${lg.length?lg.slice(0,5).map((r,i)=>`<div class="ar"><b style="min-width:22px;text-align:left;color:var(--mu)">${i+1}</b><span>${r.n} day${r.n===1?'':'s'}</span><em>${fd(r.from)} → ${fd(r.to)}</em></div>`).join(''):'<p class="mu" style="margin:0">No streak yet. Mark a day as done to start one.</p>'}</div>`:''}`}
+function vCal(){let T=0,A=0;const g=grid((s,i)=>{const hs=st.habits.filter(h=>sch(h,s)&&s>=h.s),sl=s===selDay?' sel':'';if(s>TD()||!hs.length)return`<button class="dc off${sl}" data-a="sel2" data-s="${s}">${i}</button>`;const d=hs.filter(h=>done(h,s)).length;T+=hs.length;A+=d;
+  if(s===TD()&&d===0)return`<button class="dc td${sl}" data-a="sel2" data-s="${s}">${i}</button>`;
+  return d===hs.length?`<button class="dc ok${sl}" data-a="sel2" data-s="${s}"><i>${i}</i>✓</button>`:d?`<button class="dc part${sl}" data-a="sel2" data-s="${s}"><i>${i}</i>${d}/${hs.length}</button>`:`<button class="dc no${sl}" data-a="sel2" data-s="${s}"><i>${i}</i>✗</button>`});
  const hs=st.habits.filter(h=>sch(h,selDay));
- return titleRow('Calendar','All habits together',0)+`<div class="card lc">${mhead()}<div class="cal">${g}</div><p class="leg">Darker green = more habits done that day. Red = none done. Tap a day for details.</p></div>
+ return titleRow('Calendar','All habits together',0)+`<div class="card lc">${mhead()}<div class="cal">${g}</div><p class="leg">✓ all habits done · green 2/3 = some done · ✗ none done. Tap a day for details.</p></div>
  <div class="grid" style="margin-top:10px"><div class="card"><span>Done this month</span><b>${T?Math.round(100*A/T):0}%</b></div><div class="card"><span>Check-ins</span><b>${A} / ${T}</b></div></div>
  <h2>${par(selDay).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</h2>`+(selDay>TD()?'<div class="card"><div class="empty">This day hasn’t happened yet.</div></div>':hs.length?`<div class="body" style="border:0;background:none;padding:0">${hs.map(card).join('')}</div>`:'<div class="card"><div class="empty">Nothing scheduled this day.</div></div>')}
 /* ---------- insights ---------- */
@@ -174,9 +220,9 @@ function vIns(){if(!st.habits.length)return titleRow('Insights','Your progress a
  `<div class="two" style="gap:12px"><div class="card sm st" style="margin:0"><div class="ti" style="background:#dcefe4">📈</div><div><small>Completed</small><b style="color:var(--gr)">${N?Math.round(100*OK/N):0}%</b><small>${OK} of ${N} days</small></div></div><div class="card sm st" style="margin:0"><div class="ti" style="background:#f9e1de">📉</div><div><small>Missed</small><b style="color:var(--rd)">${FA}</b><small>days</small></div></div></div>
  <div class="card sm st" style="margin-top:12px"><div class="ti" style="background:#e3ecfa">🔥</div><div><small>Best streak · running now</small><b style="color:#2457a6">${best} days · ${cur} days</b></div></div>
  <div class="card lc" style="margin-bottom:12px"><span class="cap">Completion by habit · all time</span>${S.map(x=>`<div class="lr"><div class="t"><i class="sq" style="background:${COL[x.h.c]}"></i><span>${E(x.h.n)}</span><em>${x.s.pct}%</em><b>${x.s.ok}/${x.s.n}</b></div><div class="pb"><i style="width:${x.s.pct}%;background:${COL[x.h.c]}"></i></div></div>`).join('')}</div>
- <div class="card lc" style="margin-bottom:12px"><span class="cap">Averages by habit</span>${S.map(x=>`<div class="ar"><i class="sq" style="background:${COL[x.h.c]}"></i><span>${E(x.h.n)}</span><em>${f(+x.s.ma.toFixed(1))}/mo</em><b>${f(+x.s.tot.toFixed(1))}</b></div>`).join('')}<p class="leg">Totals count your check-ins (number habits: the amounts you logged). Daily average: ${S.map(x=>E(x.h.n)+' '+f(+x.s.da.toFixed(2))).join(' · ')}.</p></div>
+ <div class="card lc" style="margin-bottom:12px"><span class="cap" style="margin-bottom:8px">Average by habit · ${cfg.avg?'last '+cfg.avg+' days':'all time'}</span><div class="row" style="gap:5px;margin-bottom:10px">${avChips()}</div>${S.map(x=>{const p=pstat(x.h,cfg.avg);return`<div class="ar"><i class="sq" style="background:${COL[x.h.c]}"></i><span>${E(x.h.n)}</span><em>${x.h.ty==='num'?(p.vals.length?f(+p.avg.toFixed(1))+' '+E(x.h.u):'–'):p.rate+'%'}</em><b>${p.ok}/${p.t}</b></div>`}).join('')}<p class="leg">Number habits: average of the days you logged. Yes/No habits: completion rate. Right column: days done / days tracked.</p></div>
  <div class="card lc"><span class="cap">Monthly trend · done vs missed</span>${sv}<div class="row" style="gap:16px;margin-top:6px"><small><b style="color:var(--gr)">■</b> Done</small><small><b style="color:var(--rd)">■</b> Missed</small></div></div>`}
-function vMore(){return titleRow('More','Backup and settings',0)+`<div class="card" style="padding:16px"><b>Backup</b><p class="mu" style="margin:4px 0 12px">Your data is stored only on this phone. Save a backup file now and then, or to move to a new phone.</p><div class="stk" style="margin-top:0"><button class="btn" data-a="exp">Export backup</button><button class="btn o" data-a="imp">Import backup</button></div></div>
+function vMore(){return titleRow('More','Backup and settings',0)+`<div class="card" style="padding:16px;margin-bottom:12px"><b>Text size</b><p class="mu" style="margin:4px 0 12px">Make everything smaller or larger.</p><div class="row" style="flex-wrap:nowrap">${[['s','Small'],['m','Medium'],['l','Large']].map(x=>`<button class="chp ${cfg.fs===x[0]?'on':''}" style="flex:1" data-a="fs" data-k="${x[0]}">${x[1]}</button>`).join('')}</div></div>`+`<div class="card" style="padding:16px"><b>Backup</b><p class="mu" style="margin:4px 0 12px">Your data is stored only on this phone. Save a backup file now and then, or to move to a new phone.</p><div class="stk" style="margin-top:0"><button class="btn" data-a="exp">Export backup</button><button class="btn o" data-a="imp">Import backup</button></div></div>
  <div class="card" style="padding:16px;margin-top:12px"><b>Install</b><p class="mu" style="margin:4px 0 ${dip?12:0}px">Add to your home screen for a full-screen app that works offline. iPhone: Share → Add to Home Screen. Android: browser menu → Install app.</p>${dip?'<button class="btn o" data-a="inst">Install now</button>':''}</div>
  <div class="card" style="padding:16px;margin-top:12px"><b>Danger zone</b><p class="mu" style="margin:4px 0 12px">Deletes all habits and history on this device.</p><button class="btn d" data-a="reset">Delete all data</button></div>
  <p class="leg" style="text-align:center">${st.habits.length} habits · ${Object.keys(st.log).length} days logged</p><input type="file" id="fi" accept="application/json,.json" hidden>`}
@@ -234,6 +280,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],.tab,#f
  else if(a==='back'){try{if(history.state&&history.state.d){history.back();return}}catch(x){}v={t:'habits'};render()}
  else if(a==='sel'){selDay=t.dataset.s;render()}else if(a==='sel2'){if(!t.classList.contains('off')||t.dataset.s<=TD())selDay=t.dataset.s;render()}
  else if(a==='mo'){cm=new Date(cm.getFullYear(),cm.getMonth()+ +t.dataset.n,1);render()}
+ else if(a==='fs'){cfg.fs=t.dataset.k;saveCfg();applyCfg();render()}
+ else if(a==='av'){cfg.avg=+t.dataset.n;saveCfg();render()}else if(a==='avc')avgSheet();else if(a==='ex'){ex[t.dataset.k]=!ex[t.dataset.k];render()}
  else if(a==='tog'){shut[t.dataset.k]=!shut[t.dataset.k];render()}
  else if(a==='edit'&&h)editSheet(h);else if(a==='day'){const hh=H(v.id);hh&&daySheet(hh,t.dataset.s)}
  else if(a==='sug'){const x=SUG[+t.dataset.i];editSheet(null,{e:x[0],n:x[1],ty:x[2],u:x[3],mn:x[4],mx:x[5]})}
